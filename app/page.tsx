@@ -4,6 +4,7 @@ import { sharedOpenGraph, siteTitle, siteDescription } from "../lib/seo";
 import Atmosphere from "@/components/Atmosphere";
 import HeroPhotoStack from "@/components/HeroPhotoStack";
 import { projects, type Project } from "@/data/projects";
+import { sitePilot, sitePilotPath, sitePilotScreenshots } from "@/data/sitepilot";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,8 +26,6 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 export default function Page() {
-  const [petCare, ...moreProjects] = projects;
-
   return (
     <div className="homepage">
       <Atmosphere />
@@ -43,27 +42,31 @@ export default function Page() {
         <HeroPhotoStack />
       </section>
 
-      <section id="projects" className="home-section featured-product content-width" aria-labelledby="petcare-title">
+      <section id="projects" className="home-section featured-product content-width" aria-labelledby="sitepilot-title">
         <span id="work" className="work-anchor" aria-hidden="true" />
         <p className="eyebrow">01 / FEATURED PRODUCT</p>
         <div className="featured-heading">
-          <h2 id="petcare-title">{petCare.title}</h2>
+          <h2 id="sitepilot-title">{sitePilot.title}</h2>
           <div>
-            <p className="project-description">{petCare.summary}</p>
-            <p className="tech-stack"><span className="sr-only">Technology stack: </span>{petCare.tech.join(" · ")}</p>
-            <ProjectLinks project={petCare} />
+            <p className="project-description">{sitePilot.summary}</p>
+            <p className="tech-stack"><span className="sr-only">Technology stack: </span>{sitePilot.tech.join(" · ")}</p>
+            <div className="project-links">
+              <a className="editorial-button" href={sitePilotPath}>READ THE CASE STUDY</a>
+              <a className="text-link" href={sitePilot.repoUrl}>GITHUB SHOWCASE</a>
+            </div>
           </div>
         </div>
-        <div className="featured-image">
-          <Image src={petCare.image!} alt={petCare.imageAlt!} fill sizes="(max-width: 1300px) 92vw, 1200px" />
-        </div>
+        <figure className="sitepilot-feature">
+          <Image {...sitePilotScreenshots.report} sizes="(max-width: 760px) 92vw, 720px" />
+          <figcaption>Diagnostic report from the Cedar Lane Studio demo. Kaevro is the provisional brand shown in the app.</figcaption>
+        </figure>
       </section>
 
       <section id="products" className="home-section content-width" aria-labelledby="products-title">
         <p className="eyebrow">02 / PRODUCTS</p>
         <h2 id="products-title">More Things I&apos;ve Built</h2>
         <div className="product-composition">
-          {moreProjects.map((project) => (
+          {projects.map((project) => (
             <article key={project.slug} className={`product-story product-story-${project.slug}`} aria-labelledby={`${project.slug}-title`}>
               <div className="product-image">
                 <Image src={project.image!} alt={project.imageAlt ?? `${project.title} preview`} fill sizes="(max-width: 700px) 92vw, 44vw" />

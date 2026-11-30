@@ -9,8 +9,8 @@ export default function LegacyProjectDetail({ project: p }: { project: Project }
   return (
     <div style={{ padding: "2rem 1rem", maxWidth: 900, margin: "0 auto" }}>
       {/* Title + Summary */}
-      <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>{p.title}</h1>
-      <p style={{ marginTop: 8, color: "var(--muted)" }}>{p.summary}</p>
+      <h1>{p.title}</h1>
+      <p>{p.summary}</p>
 
       {/* Main image (click to enlarge) */}
       {p.image && (
@@ -32,13 +32,13 @@ export default function LegacyProjectDetail({ project: p }: { project: Project }
       {/* Screenshot gallery */}
       {p.images && p.images.length > 1 && (
         <section style={{ marginTop: 24 }}>
-          <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 12 }}>
+          <h2>
             Screenshots
           </h2>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 250px), 1fr))",
               gap: 12,
             }}
           >
@@ -68,10 +68,10 @@ export default function LegacyProjectDetail({ project: p }: { project: Project }
       {/* Highlights */}
       {p.highlights?.length ? (
         <section style={{ marginTop: 32 }}>
-          <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 12 }}>
+          <h2>
             Highlights
           </h2>
-          <ul style={{ paddingLeft: 20, lineHeight: 1.6 }}>
+          <ul style={{ paddingLeft: 20 }}>
             {p.highlights.map((h, i) => (
               <li key={i}>{h}</li>
             ))}
@@ -82,7 +82,7 @@ export default function LegacyProjectDetail({ project: p }: { project: Project }
       {/* Tech stack */}
       {p.tech?.length ? (
         <section style={{ marginTop: 32 }}>
-          <h2 style={{ fontSize: "1.25rem", fontWeight: 600, marginBottom: 12 }}>
+          <h2>
             Tech Stack
           </h2>
           <p>{p.tech.join(" · ")}</p>
@@ -98,7 +98,7 @@ export default function LegacyProjectDetail({ project: p }: { project: Project }
           style={{
             marginRight: 16,
             background: "var(--accent)",
-            color: "#fff",
+            color: "var(--bg)",
             padding: "10px 18px",
             borderRadius: 8,
             textDecoration: "none",
