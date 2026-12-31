@@ -3,7 +3,7 @@ import Image from "next/image";
 import Atmosphere from "@/components/Atmosphere";
 import { sharedOpenGraph, sharedTwitter } from "../../lib/seo";
 
-const description = "Meet Hector Virrey, a full-stack developer building web products with interfaces, authentication, booking workflows, databases, and APIs.";
+const description = "Meet Hector Virrey, an AI engineer and full-stack developer building AI tools, automations, and web apps, from the interface to the database.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,20 +15,21 @@ export const metadata: Metadata = {
 
 const approach = [
   { title: "Product + UI", copy: "Turning a problem into a clear interface and usable product experience." },
-  { title: "Full-stack engineering", copy: "Connecting frontend behavior with application logic, authentication, APIs, databases, and data flows." },
+  { title: "AI + full-stack engineering", copy: "Connecting AI models and frontend behavior with application logic, authentication, APIs, and databases." },
   { title: "Ship + improve", copy: "Testing, debugging, deploying, reviewing the real product, and iterating." },
 ];
 
 const technologies = [
   { label: "Interface", items: ["JavaScript", "TypeScript", "React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
-  { label: "Systems + data", items: ["Supabase", "PostgreSQL", "REST APIs", "Authentication"] },
+  { label: "AI, systems + data", items: ["OpenAI API", "Supabase", "PostgreSQL", "REST APIs", "Authentication"] },
   { label: "Delivery + craft", items: ["Git", "GitHub", "Vercel", "Responsive Design", "Accessibility"] },
 ];
 
 const products = [
-  { name: "PetCare Hub", description: "Service marketplace / booking platform" },
-  { name: "GigMate", description: "Gig-work earnings tracker" },
-  { name: "NeighborLink", description: "Local marketplace" },
+  { name: "SitePilot", description: "Website diagnostics and guided repair", href: "/projects/sitepilot" },
+  { name: "PetCare Hub", description: "Service marketplace / booking platform", href: "/#petcare-hub" },
+  { name: "GigMate", description: "Gig-work earnings tracker", href: "/#gigmate" },
+  { name: "NeighborLink", description: "Local marketplace with optional AI tools", href: "/#neighborlink" },
 ];
 
 function Arrow() {
@@ -43,10 +44,10 @@ export default function AboutPage() {
         <div className="about-intro-copy">
           <p className="eyebrow" data-reveal>ABOUT / HECTOR VIRREY</p>
           <h1 id="about-intro-title" data-reveal>I build software from problem to product.</h1>
-          <p className="hero-description" data-reveal>I&apos;m a full-stack developer who enjoys taking an idea from the first interface through the backend logic, database, and deployment.</p>
+          <p className="hero-description" data-reveal>I&apos;m an AI engineer and full-stack developer. I enjoy taking an idea from the first interface through the AI features, backend logic, database, and deployment.</p>
         </div>
         <div className="about-portrait" data-reveal>
-          <Image src="/images/hector-portrait.png" alt="Hector Virrey, full-stack developer" fill sizes="(max-width: 700px) min(92vw, 448px), (max-width: 1300px) 42vw, 500px" priority />
+          <Image src="/images/hector-portrait.png" alt="Hector Virrey, AI engineer and full-stack developer" fill sizes="(max-width: 700px) min(92vw, 448px), (max-width: 1300px) 42vw, 500px" priority />
         </div>
       </section>
 
@@ -56,8 +57,8 @@ export default function AboutPage() {
           <h2 id="story-title">Building things taught me how much I wanted to understand what was underneath them.</h2>
         </div>
         <div className="about-prose" data-reveal>
-          <p>I&apos;m Hector Virrey, a full-stack developer and software engineer in the Chicago, Illinois area.</p>
-          <p>Building PetCare Hub, GigMate, and NeighborLink has taken me across the full stack: from interfaces and application logic to authentication, databases, APIs, and deployment.</p>
+          <p>I&apos;m Hector Virrey, an AI engineer and full-stack developer in the Chicago, Illinois area.</p>
+          <p>Building PetCare Hub, GigMate, and NeighborLink has taken me across the full stack: from interfaces and application logic to authentication, databases, APIs, and deployment. NeighborLink is also where I connected a language model to a product, with a fallback for when the model isn&apos;t available.</p>
           <p>Working through those connections, and debugging when they don&apos;t behave as expected, is what keeps me interested. I want to understand how each part supports the experience someone actually uses.</p>
           <p>Building these products has also pushed me to strengthen my programming fundamentals and deepen my understanding of the systems behind the code. I&apos;m constantly working to become more independent as an engineer—not just knowing what works, but understanding why it works.</p>
         </div>
@@ -102,7 +103,7 @@ export default function AboutPage() {
         <ul className="about-product-list">
           {products.map((product) => (
             <li key={product.name} data-reveal>
-              <a href="/#work" aria-label={`${product.name}: view selected work on the homepage`}>
+              <a href={product.href}>
                 <span className="about-product-name">{product.name}</span>
                 <span className="about-product-description">{product.description}</span>
                 <Arrow />
@@ -115,7 +116,7 @@ export default function AboutPage() {
       <section className="home-section about-closing content-width" aria-labelledby="opportunity-title">
         <p className="eyebrow" data-reveal>05 / WHAT&apos;S NEXT</p>
         <h2 id="opportunity-title" data-reveal>I&apos;m looking for the next<br />problem worth solving.</h2>
-        <p data-reveal>I’m currently open to full-stack software development opportunities across a wide range of projects, where I can contribute my skills, learn quickly, collaborate with a team, and continue building meaningful, high-quality products.</p>
+        <p data-reveal>I’m open to AI and full-stack work: building a new tool, automating a repetitive task, or finishing an app that stalled before launch. I’m also open to development roles where I can contribute, learn quickly, and work with a team.</p>
         <div className="hero-actions" data-reveal>
           <a className="editorial-button" href="/#work">VIEW MY WORK <Arrow /></a>
           <a className="text-link" href="mailto:hv.fin25@gmail.com">GET IN TOUCH <Arrow /></a>
