@@ -412,3 +412,45 @@ a.btn.primary:hover, button.primary:hover { background: var(--accent-2); border-
 @media (max-width: 700px) {
   .product-story-gigmate { margin-top: 0; }
 }
+
+/* Checkpoint 6: writing section. Extends the shared foundation. */
+.writing-page, .article { isolation: isolate; }
+.writing-intro { padding-block: clamp(3rem, 6vw, 5rem) var(--editorial-space); }
+.writing-intro h1 { max-width: 20ch; margin-bottom: 0; }
+.writing-list { list-style: none; padding: 0; margin-bottom: var(--section-space); }
+.writing-list > li { border-top: 1px solid var(--border-soft); }
+.writing-item { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: 2.5rem; color: var(--text); text-decoration: none; }
+.writing-item img { display: block; width: 100%; border: 1px solid var(--border-soft); border-radius: 4px; }
+.writing-item .eyebrow { margin-bottom: 0.75rem; }
+.writing-item:hover h2 { color: var(--accent-2); }
+.writing-meta { margin: 0; font-size: var(--text-small); line-height: var(--leading-small); }
+.article { padding-block: clamp(3rem, 6vw, 5rem) var(--section-space); }
+.article-header, .article-body, .article-footer { max-width: 42rem; margin-inline: auto; }
+.article-header h1 { margin-bottom: 1rem; }
+.article-subtitle { font-size: var(--text-subheading); line-height: 1.5; }
+.tape-strip { display: block; width: 15rem; max-width: 100%; height: 10px; margin-block: 1.75rem 2.5rem; background: repeating-linear-gradient(90deg, #A83A55 0 66px, transparent 66px 74px, var(--text) 74px 116px, transparent 116px 124px); }
+.article-body { font-size: 1.125rem; line-height: 1.7; }
+.article-body p, .article-body li { color: #DDDFE2; }
+.article-body > * + h2 { margin-top: 3rem; }
+.article-body h2 { font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); }
+.article-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+.article-body :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--card); overflow-wrap: anywhere; }
+.article-body pre { margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; overflow-x: auto; border-radius: var(--radius); background: var(--card); font-size: 0.95rem; line-height: 1.6; }
+.article-body pre code { font-size: inherit; }
+.article-body .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+.article-body table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.article-body th, .article-body td { padding: 0.7rem 0.85rem; text-align: right; border-bottom: 1px solid var(--border-soft); }
+.article-body th { color: var(--text-dim); font-weight: var(--weight-semibold); }
+.article-body th:first-child, .article-body td:first-child { text-align: left; }
+.article-body tr.is-result > * { color: var(--text); font-weight: var(--weight-semibold); border-bottom: 0; }
+.article-body td.is-verified, .article-body th.is-verified { color: var(--accent) !important; }
+.article-body .table-note { font-size: var(--text-small); line-height: var(--leading-small); color: var(--text-dim); margin-bottom: 1.75rem; }
+.article-body aside { margin-top: 3rem; padding: 1.4rem 1.5rem; border-radius: var(--radius-lg); background: var(--atmosphere); }
+.article-body aside p { color: var(--text); }
+.article-body aside p:last-child { margin-bottom: 0; }
+.article-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-soft); }
+@media (max-width: 700px) {
+  .writing-item { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .article-body { font-size: 1.0625rem; }
+  .article-body th, .article-body td { padding: 0.6rem 0.55rem; font-size: 0.875rem; }
+}

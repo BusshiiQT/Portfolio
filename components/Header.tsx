@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { visibleArticles } from "../lib/writing";
 
 export default function Header() {
   return (
@@ -8,6 +9,7 @@ export default function Header() {
       <nav aria-label="Primary" className="site-nav">
         <a href="/#work">Home</a>
         <Link href="/about">About</Link>
+        {visibleArticles().length > 0 && <Link href="/writing">Writing</Link>}
         <a href="/resume.pdf">Resume</a>
         <a href="/#contact">Let&apos;s Talk <span aria-hidden="true">↗</span></a>
       </nav>
