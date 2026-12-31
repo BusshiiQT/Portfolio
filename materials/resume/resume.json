@@ -1,6 +1,6 @@
 {
   "name": "HECTOR VIRREY",
-  "headline": "Full-Stack Developer | Software Engineer",
+  "headline": "AI Engineer | Full-Stack Developer",
   "location": "Chicago, Illinois • Open to Remote",
   "phone": "331-312-2415",
   "contact_links": [
@@ -9,16 +9,17 @@
     { "label": "HectorVirrey.com", "url": "https://hectorvirrey.com/" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hector-virrey-116b44213/" }
   ],
-  "objective": "Full-Stack Developer focused on solving customer problems through reliable, easy-to-use web applications. I bring hands-on experience with React, Next.js, TypeScript, Supabase, PostgreSQL, and REST APIs, along with practical troubleshooting skills and attention to detail. I’m looking to help a team improve customer experiences, streamline everyday tasks, and build products that support business growth.",
-  "summary": "Self-directed full-stack projects include server-validated bookings, tested earnings calculations, and direct messaging. Trailer and refrigeration repair experience includes systematic diagnostics and independent problem-solving.",
+  "objective": "AI engineer and full-stack developer focused on building AI tools, automations, and reliable, easy-to-use web applications. I bring hands-on experience with Next.js, React, TypeScript, Supabase, PostgreSQL, and the OpenAI API, along with practical troubleshooting skills and attention to detail. I’m looking to help a team automate everyday tasks, improve customer experiences, and get products launched.",
+  "summary": "Self-directed projects include AI-assisted listing tools, server-validated bookings, and tested earnings calculations. Trailer and refrigeration repair experience includes systematic diagnostics and independent problem-solving.",
   "skills": [
+    { "label": "AI", "text": "OpenAI API integration, prompt design, structured model output, fallback handling" },
     { "label": "Languages", "text": "JavaScript, TypeScript, HTML, CSS, SQL" },
     { "label": "Frontend", "text": "React, Next.js, Tailwind CSS, Responsive UI" },
     { "label": "Backend & Data", "text": "Node.js, PostgreSQL, Supabase, REST APIs, Authentication, Row Level Security" },
     { "label": "Tools", "text": "Git, GitHub, Vercel, VS Code" }
   ],
   "development_experience": {
-    "title": "Independent Full-Stack Developer",
+    "title": "Independent AI Engineer & Full-Stack Developer",
     "context": "Self-directed projects",
     "projects": [
       {
@@ -49,12 +50,13 @@
       {
         "name": "NeighborLink",
         "description": "Local Marketplace Platform",
-        "stack": "Next.js • TypeScript • Supabase • PostgreSQL",
+        "stack": "Next.js • TypeScript • Supabase • PostgreSQL • OpenAI API",
         "links": [],
         "bullets": [
           "Built a local marketplace with listings, image uploads, search and filtering, favorites, user authentication, and direct messaging.",
           "Implemented database-backed messaging with unread states and user-scoped marketplace data.",
-          "Developed responsive listing creation, browsing, detail, and account workflows backed by Supabase."
+          "Developed responsive listing creation, browsing, detail, and account workflows backed by Supabase.",
+          "Integrated the OpenAI API for price, listing text, and reply suggestions, with a labeled demo mode that the live site currently uses."
         ]
       }
     ]
