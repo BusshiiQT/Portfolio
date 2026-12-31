@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // MDX files need to be listed here for Next to compile them with its own React.
+  pageExtensions: ["ts", "tsx", "mdx"],
   images: {
     remotePatterns: [
       // Add all the domains you actually use:

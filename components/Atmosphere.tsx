@@ -10,7 +10,7 @@ const stops = [
   { id: "contact", x: 12, y: 88 },
 ];
 
-export default function Atmosphere({ mode = "home" }: { mode?: "home" | "about" }) {
+export default function Atmosphere({ mode = "home" }: { mode?: "home" | "about" | "writing" }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Atmosphere({ mode = "home" }: { mode?: "home" | "about" 
     if (!layer) return;
     const header = document.querySelector<HTMLElement>(".site-header");
     const nav = header?.querySelector("nav");
-    const sections = mode === "about" ? [] : stops.map((stop) => document.getElementById(stop.id)!);
+    const sections = mode !== "home" ? [] : stops.map((stop) => document.getElementById(stop.id)!);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let anchors: number[] = [];
@@ -39,10 +39,11 @@ export default function Atmosphere({ mode = "home" }: { mode?: "home" | "about" 
       });
       nav?.querySelectorAll("a").forEach((link) => {
         if (mode === "about" && link.pathname === "/about") link.setAttribute("aria-current", "page");
+        else if (mode === "writing" && link.pathname === "/writing") link.setAttribute("aria-current", "page");
         else if (mode === "home" && active && link.hash === `#${active}`) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
-      if (preference.matches || mode === "about") return;
+      if (preference.matches || mode !== "home") return;
       let index = 0;
       while (index < anchors.length - 2 && scroll > anchors[index + 1]) index++;
       const progress = Math.max(0, Math.min(1,
@@ -132,7 +133,7 @@ export default function Atmosphere({ mode = "home" }: { mode?: "home" | "about" 
     };
   }, [mode]);
 
-  return <div ref={root} className={`atmosphere${mode === "about" ? " atmosphere-about" : ""}`} aria-hidden="true">
+  return <div ref={root} className={`atmosphere${mode !== "home" ? " atmosphere-about" : ""}`} aria-hidden="true">
     <div className="atmosphere-position"><div className="atmosphere-light" /></div>
     <div className="atmosphere-grain" />
   </div>;

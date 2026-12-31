@@ -22,7 +22,7 @@ export default function WritingPage() {
 
   return (
     <div className="writing-page">
-      <Atmosphere mode="about" />
+      <Atmosphere mode="writing" />
       <section className="writing-intro content-width" aria-labelledby="writing-title">
         <p className="eyebrow">WRITING</p>
         <h1 id="writing-title">What broke, and how I know it&apos;s fixed.</h1>

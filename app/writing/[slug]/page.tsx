@@ -46,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <article className="article content-width">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <Atmosphere mode="about" />
+      <Atmosphere mode="writing" />
       <header className="article-header">
         <p className="eyebrow">{article.category}</p>
         <h1>{article.title}</h1>
