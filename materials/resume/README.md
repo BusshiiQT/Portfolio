@@ -10,7 +10,7 @@ skills, project bullets, employment title/dates, and WGU degree marked in progre
 It adds the LinkedIn profile URL supplied by Hector without tracking parameters.
 The Objective describes the desired development opportunity; the brief Summary
 highlights demonstrated project work and transferable troubleshooting experience.
-Projects appear within Experience under Independent Full-Stack Developer / Self-directed
+Projects appear within Experience under Independent AI Engineer & Full-Stack Developer / Self-directed
 projects, without invented dates or claims of paid employment. Education remains
 in its own section.
 The original PDF's broken Unicode mappings

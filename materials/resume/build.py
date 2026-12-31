@@ -38,7 +38,7 @@ def main():
     pdfmetrics.registerFontFamily("Resume", normal="Resume", bold="Resume-Bold", italic="Resume-Italic")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     pdf = canvas.Canvas(str(args.output), pagesize=(612, 792), invariant=1)
-    pdf.setTitle("Hector Virrey | Full-Stack Developer")
+    pdf.setTitle("Hector Virrey | AI Engineer & Full-Stack Developer")
     pdf.setAuthor("Hector Virrey")
     left, width, top = 44.75, 522.5, 35.0
     expected = []
