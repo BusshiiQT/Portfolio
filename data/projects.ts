@@ -10,13 +10,6 @@ export type Project = {
   image?: string;        // Thumbnail for cards
   imageAlt?: string;
   images?: string[];     // Gallery images for project page
-  comingSoon?: boolean;
-  caseStudy?: {
-    overview: string;
-    problem?: string;
-    solution?: string[];
-    impact?: string[];
-  };
 };
 
 // Retained for existing /projects routes during the redesign.
@@ -25,10 +18,10 @@ export const legacyProjects: Project[] = [
     title: "NeighborLink",
     slug: "neighborlink",
     summary:
-      "A full-stack web app for browsing local listings, viewing details, and chatting with sellers — featuring optional AI tools for price estimates and message suggestions.",
+      "A full-stack web app for browsing local listings, viewing details, and messaging sellers, with optional AI tools that run in demo mode on the live site.",
     highlights: [
-      "AI-powered price suggestion and message autocompletion.",
-      "Real-time chat using Supabase Realtime.",
+      "AI price, listing, and reply suggestions, with a labeled demo mode when no model is connected.",
+      "Direct messaging between buyers and sellers.",
       "Responsive UI with modern Tailwind components."
     ],
     tech: ["Next.js", "TypeScript", "Supabase", "Vercel", "OpenAI API"],
@@ -39,22 +32,7 @@ export const legacyProjects: Project[] = [
       "/images/neighborlink-1.png",
       "/images/neighborlink-2.png",
       "/images/neighborlink-3.png"
-    ],
-    caseStudy: {
-      overview:
-        "NeighborLink connects buyers and sellers within local communities. The app was designed to be fast, clean, and practical — with AI integrations for smarter interactions.",
-      problem:
-        "Local marketplaces often have cluttered UIs and lack built-in communication tools.",
-      solution: [
-        "Built streamlined listing pages and chat flows in Next.js.",
-        "Added Supabase Realtime for instant messaging updates.",
-        "Integrated OpenAI for AI-based pricing and message generation."
-      ],
-      impact: [
-        "Improved buyer–seller engagement with real-time conversations.",
-        "Enhanced usability and reduced time to first interaction by 25%."
-      ]
-    }
+    ]
   },
 
   {
@@ -85,22 +63,7 @@ export const legacyProjects: Project[] = [
       "/images/petcare-hub5.png",
       "/images/petcare-hub6.png",
       "/images/petcare-hub7.png",
-    ],
-    caseStudy: {
-      overview:
-        "PetCare Hub is a production-ready scheduling platform designed to safely match pet owners with service providers while preventing double bookings and invalid time selections.",
-      problem:
-        "Many booking platforms rely on client-side validation, leading to race conditions and double-bookings.",
-      solution: [
-        "Implemented server-side availability checks against provider schedules.",
-        "Added overlap detection for pending and confirmed bookings.",
-        "Used Supabase Postgres with enforced constraints for data integrity."
-      ],
-      impact: [
-        "Eliminated booking conflicts at the database level.",
-        "Improved reliability and trust for both pet owners and providers."
-      ]
-    }
+    ]
   },
 
   {
@@ -126,22 +89,7 @@ export const legacyProjects: Project[] = [
     images: [
       "/images/personal-crm-1.png",
       "/images/personal-crm-2.png"
-    ],
-    caseStudy: {
-      overview:
-        "Personal CRM helps users build better professional habits by remembering when and how they last interacted with contacts.",
-      problem:
-        "Most CRM tools are bloated or focused on sales pipelines — not human connections.",
-      solution: [
-        "Implemented clean contact storage with Supabase Postgres and RLS.",
-        "Built user-friendly UI with focus on speed and accessibility.",
-        "Added tag-based filtering and secure authentication."
-      ],
-      impact: [
-        "Users can easily manage and reconnect with 100+ contacts.",
-        "Streamlined UX leads to higher daily usage and retention."
-      ]
-    }
+    ]
   },
 
   {
@@ -150,11 +98,10 @@ export const legacyProjects: Project[] = [
     summary:
       "A social movie-tracking web app where users can log films, rate them, and share reviews in a live social feed.",
     highlights: [
-      "Authentication, watchlists, and personalized recommendations.",
-      "Social feed with emoji reactions and comment threads.",
-      "Optimized Prisma queries for feed performance."
+      "Authentication and watchlists.",
+      "Social feed with emoji reactions and comment threads."
     ],
-    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel"],
+    tech: ["Next.js", "TypeScript", "Supabase", "TMDB API", "Vercel"],
     liveUrl: "https://watch-wise-7t72.vercel.app",
     repoUrl: "https://github.com/BusshiiQT/WatchWise",
     image: "/images/watchwise-1.png",
@@ -165,51 +112,9 @@ export const legacyProjects: Project[] = [
       "/images/watchwise-4.png",
       "/images/watchwise-5.png",
       "/images/watchwise-6.png"
-    ],
-    caseStudy: {
-      overview:
-        "WatchWise was designed for movie fans who want one simple place to organize what they watch and connect with others.",
-      problem:
-        "Existing tracking platforms lack social interactivity and personalization.",
-      solution: [
-        "Built robust movie database integration with Prisma + Postgres.",
-        "Implemented authentication and personalized watchlists.",
-        "Added comments, likes, and emoji reactions to reviews."
-      ],
-      impact: [
-        "Improved social engagement and retention through activity feed.",
-        "Users enjoy a smoother movie discovery experience."
-      ]
-    }
+    ]
   },
 
-  // ===== Coming soon =====
-  {
-    title: "TaskForge",
-    slug: "taskforge",
-    summary: "AI-assisted task planner with priorities, dependencies, and calendar sync.",
-    highlights: ["Task graph + dependencies", "Calendar sync", "AI task breakdown"],
-    tech: ["Next.js", "TypeScript", "Supabase", "OpenAI"],
-    liveUrl: "#",
-    repoUrl: "#",
-    image: "/images/coming-soon-1.png",
-    images: ["/images/coming-soon-1.png"],
-    comingSoon: true,
-    caseStudy: { overview: "Shipping soon — finalizing auth and real-time updates." }
-  },
-  {
-    title: "DevBoard",
-    slug: "devboard",
-    summary: "Personal developer dashboard with GitHub trends, issues, and PRs.",
-    highlights: ["GitHub API", "Realtime tiles", "Keyboard-first UX"],
-    tech: ["Next.js", "TypeScript", "Edge Runtime"],
-    liveUrl: "#",
-    repoUrl: "#",
-    image: "/images/coming-soon-2.png",
-    images: ["/images/coming-soon-2.png"],
-    comingSoon: true,
-    caseStudy: { overview: "MVP complete — polishing widgets and settings." }
-  }
 ];
 
 // Active homepage selection. Legacy case-study claims stay off the homepage.
@@ -243,7 +148,7 @@ export const projects: Project[] = [
   {
     title: neighborLink.title,
     slug: neighborLink.slug,
-    summary: "A local marketplace for browsing listings and chatting with sellers, with optional AI tools for price estimates and message suggestions.",
+    summary: "A local marketplace for browsing listings and messaging sellers. It includes AI tools for pricing, listing text, and reply suggestions, which run in demo mode on the live site.",
     highlights: neighborLink.highlights,
     tech: neighborLink.tech,
     liveUrl: neighborLink.liveUrl,

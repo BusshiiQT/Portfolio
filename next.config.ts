@@ -1,21 +1,20 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      // Add all the domains you actually use:
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "picsum.photos" },
-      { protocol: "https", hostname: "i.imgur.com" },
-      // Example for GitHub raw:
-      // { protocol: "https", hostname: "raw.githubusercontent.com" },
-      // Example for your own CDN/domain:
-      // { protocol: "https", hostname: "cdn.yourdomain.com" },
-    ],
-  },
+  poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
-  experimental: {},
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
 };
 
 export default nextConfig;

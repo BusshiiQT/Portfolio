@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
 const photos = [
-  { id: "portrait", src: "/images/hector-portrait.png", alt: "Hector Virrey, full-stack developer", label: "Feature professional portrait" },
+  { id: "portrait", src: "/images/hector-portrait.png", alt: "Hector Virrey, AI engineer and full-stack developer", label: "Feature professional portrait" },
   { id: "coding", src: "/images/hector-coding.png", alt: "Hector Virrey working on a laptop", label: "Feature coding photograph" },
 ] as const;
 

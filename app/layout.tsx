@@ -20,7 +20,7 @@ const structuredData = {
       "@id": `${siteUrl}/#person`,
       name: "Hector Virrey",
       url: siteUrl,
-      jobTitle: "Full-Stack Developer",
+      jobTitle: "AI Engineer and Full-Stack Developer",
       email: "hv.fin25@gmail.com",
       sameAs: ["https://github.com/BusshiiQT"],
       image: `${siteUrl}/images/hector-portrait.png`,
